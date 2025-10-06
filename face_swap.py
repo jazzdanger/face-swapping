@@ -16,6 +16,15 @@ def capture_face_image(prompt="Press Enter to capture..."):
         if not ret:
             break
 
+
+        display = frame.copy()
+        cv2.putText(display, "Press Enter", (30, 50), 
+            cv2.FONT_HERSHEY_SIMPLEX, 0.65, (0, 255, 0), 1
+            , cv2.LINE_AA)
+        
+        cv2.putText(display, "To Capture", (30, 70), 
+            cv2.FONT_HERSHEY_SIMPLEX, 0.65, (0, 255, 0), 1, cv2.LINE_AA)
+
         gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
         # Detect faces
         faces = face_cascade.detectMultiScale(
@@ -25,7 +34,7 @@ def capture_face_image(prompt="Press Enter to capture..."):
             minSize=(100, 100) # ignore small detections
         )
 
-        display = frame.copy()
+        
         for (x, y, w, h) in faces:
             cv2.rectangle(display, (x, y), (x + w, y + h), (0, 255, 0), 2)
 
